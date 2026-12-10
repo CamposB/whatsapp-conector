@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WhatsApp Conector</title>
+  <link rel="stylesheet" href="/estilo.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>WhatsApp Conector</h1>
+    <span id="pilula" class="pilula">carregando…</span>
+  </header>
+
+  <main>
+    <section class="cartao" id="secao-conexao">
+      <h2>Conexão</h2>
+      <dl id="dados-conexao"></dl>
+      <div id="area-qr" hidden>
+        <p>Abra o WhatsApp no celular › <b>Dispositivos conectados</b> › <b>Conectar dispositivo</b> e escaneie:</p>
+        <img id="qr" alt="QR code para conectar o WhatsApp">
+      </div>
+      <div id="area-grupos" hidden>
+        <p>Nenhum grupo monitorado. Copie o id do grupo para <code>WHATSAPP_GROUP_IDS</code> no <code>.env</code> e reinicie:</p>
+        <ul id="lista-grupos"></ul>
+      </div>
+      <div class="botoes">
+        <button id="b-recuperar">Buscar mensagens perdidas</button>
+        <button id="b-reconectar">Reconectar</button>
+        <button id="b-reiniciar">Reiniciar o programa</button>
+        <button id="b-desconectar" class="perigo">Desconectar e gerar QR novo</button>
+      </div>
+      <p id="aviso" class="aviso" hidden></p>
+    </section>
+
+    <section class="cartao" id="secao-mensagens">
+      <h2>Mensagens</h2>
+      <div class="filtros">
+        <label>Situação
+          <select id="f-situacao">
+            <option value="">todas</option>
+            <option value="mencao">menção</option>
+            <option value="recebida">recebida</option>
+            <option value="propria">própria</option>
+            <option value="tratada">tratada</option>
+            <option value="ignorada">ignorada</option>
+            <option value="erro">erro</option>
+          </select>
+        </label>
+        <label>Grupo <select id="f-chat"><option value="">todos</option></select></label>
+      </div>
+      <ul id="lista-mensagens" class="mensagens"></ul>
+    </section>
+
+    <section class="cartao" id="secao-eventos">
+      <h2>Eventos ao vivo</h2>
+      <ul id="lista-eventos" class="eventos"></ul>
+    </section>
+
+    <section class="cartao" id="secao-logs">
+      <h2>Logs <label class="ruido"><input type="checkbox" id="f-ruido"> mostrar avisos de criptografia</label></h2>
+      <pre id="logs"></pre>
+    </section>
+  </main>
+</body>
+</html>

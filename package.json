@@ -1,0 +1,26 @@
+{
+  "name": "whatsapp-conector",
+  "version": "0.1.0",
+  "description": "Conector local de WhatsApp (sem API oficial): lê grupos, detecta menções e publica eventos, uma API local e webhooks para outras funcionalidades.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/supervisor.js",
+    "sem-vigia": "node src/index.js",
+    "listar-grupos": "node src/index.js --listar-grupos",
+    "test": "node --test test/*.test.js",
+    "instalar-inicializacao": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/instalar-inicializacao.ps1",
+    "remover-inicializacao": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/remover-inicializacao.ps1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@whiskeysockets/baileys": "~6.7.18",
+    "dotenv": "^16.4.5",
+    "pino": "^9.5.0",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0"
+  }
+}

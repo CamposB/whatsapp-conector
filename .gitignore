@@ -1,0 +1,8 @@
+node_modules/
+.env
+auth_whatsapp/
+mensagens.json
+mensagens.json.tmp
+midias/
+logs/
+conector.lock
